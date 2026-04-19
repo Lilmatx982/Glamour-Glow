@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login / Create Account</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body{
+    background:#f5f1ed;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    background:#e9e3df;
+    width:420px;
+    padding:30px;
+    border-radius:18px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.05);
+}
+
+.tabs{
+    display:flex;
+    background:#ded6d1;
+    border-radius:30px;
+    overflow:hidden;
+    margin-bottom:25px;
+}
+
+.tabs button{
+    flex:1;
+    padding:12px;
+    border:none;
+    background:transparent;
+    cursor:pointer;
+    font-weight:600;
+    color:#6e5b53;
+}
+
+.tabs .active{
+    background:#e9e3df;
+    border-radius:30px;
+}
+
+.tabs .slider{
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 50%;
+    height: 4px;
+    background: #7b5646;
+    transition: transform 0.3s ease;
+}
+
+h1{
+    font-size:28px;
+    margin-bottom:10px;
+    color:#4b3a33;
+}
+
+.subtitle{
+    font-size:14px;
+    color:#7c6a63;
+    margin-bottom:20px;
+}
+
+.info-box{
+    background:#f3efec;
+    padding:12px;
+    border-radius:10px;
+    font-size:13px;
+    color:#7c6a63;
+    border-left:4px solid #8a5d4a;
+    margin-bottom:20px;
+}
+
+.input-group{
+    margin-bottom:15px;
+}
+
+input{
+    width:100%;
+    padding:14px;
+    border-radius:10px;
+    border:1px solid #d7cfc9;
+    background:#f8f6f4;
+    outline:none;
+    font-size:14px;
+}
+
+input:focus{
+    border-color:#8a5d4a;
+}
+
+.signup-btn{
+    width:100%;
+    padding:14px;
+    background:#7b5646;
+    color:white;
+    border:none;
+    border-radius:6px;
+    font-weight:600;
+    letter-spacing:2px;
+    margin-top:10px;
+    cursor:pointer;
+}
+
+.signup-btn:hover{
+    background:#6a4738;
+}
+
+.footer{
+    text-align:center;
+    margin-top:15px;
+    font-size:13px;
+    color:#6e5b53;
+}
+
+.footer a{
+    color:#7b5646;
+    font-weight:600;
+    text-decoration:none;
+}
+
+.footer a:hover{
+    text-decoration:underline;
+}
+
+.hidden{
+    display:none;
+}
+
+/* Add styles for inline notifications */
+.notification {
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 14px;
+    display: none;
+}
+
+.notification.success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.notification.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="tabs">
+    <button id="signinTab" class="active">Sign In</button>
+    <button id="signupTab">Create Account</button>
+    <div class="slider"></div>
+</div>
+
+<!-- SIGN IN FORM -->
+<div id="signinForm">
+<h1>Welcome Back</h1>
+<p class="subtitle">Sign in to your account</p>
+
+<div class="input-group">
+<input type="email" placeholder="Email Address">
+</div>
+
+<div class="input-group">
+<input type="password" placeholder="Password">
+</div>
+
+<button class="signup-btn">SIGN IN</button>
+
+<div class="footer">
+Don't have an account? <a href="#" id="goSignup">Create Account</a>
+</div>
+
+<div class="notification" id="signinNotification"></div>
+</div>
+
+
+<!-- SIGN UP FORM -->
+<div id="signupForm" class="hidden">
+<h1>Get Started</h1>
+<p class="subtitle">Create your account to manage orders and unlock member-only perks.</p>
+
+<div class="info-box">
+Use the same email address you used to place your order to link your purchase history.
+</div>
+
+<div class="input-group">
+<input type="text" placeholder="First Name">
+</div>
+
+<div class="input-group">
+<input type="text" placeholder="Last Name">
+</div>
+
+<div class="input-group">
+<input type="email" placeholder="Email Address">
+</div>
+
+<div class="input-group">
+<input type="password" placeholder="Password">
+</div>
+
+<button class="signup-btn">SIGN UP</button>
+
+<div class="footer">
+Already have an account? <a href="#" id="goSignin">Sign In Instead</a>
+</div>
+
+<div class="notification" id="signupNotification"></div>
+</div>
+
+</div>
+
+<script>
+
+// Retrieve account data from localStorage on page load
+let account = JSON.parse(localStorage.getItem("account")) || null;
+
+const signinTab = document.getElementById("signinTab");
+const signupTab = document.getElementById("signupTab");
+const slider = document.querySelector(".tabs .slider");
+
+const signinForm = document.getElementById("signinForm");
+const signupForm = document.getElementById("signupForm");
+
+const signupButton = signupForm.querySelector(".signup-btn");
+const signinButton = signinForm.querySelector(".signup-btn");
+const signupNotification = document.getElementById("signupNotification");
+const signinNotification = document.getElementById("signinNotification");
+
+function showNotification(element, message, type) {
+    element.textContent = message;
+    element.className = `notification ${type}`;
+    element.style.display = "block";
+    setTimeout(() => {
+        element.style.display = "none";
+    }, 3000);
+}
+
+signinTab.addEventListener("click", () => {
+    signinForm.classList.remove("hidden");
+    signupForm.classList.add("hidden");
+    signinTab.classList.add("active");
+    signupTab.classList.remove("active");
+    slider.style.transform = "translateX(0)";
+});
+
+signupTab.addEventListener("click", () => {
+    signupForm.classList.remove("hidden");
+    signinForm.classList.add("hidden");
+    signupTab.classList.add("active");
+    signinTab.classList.remove("active");
+    slider.style.transform = "translateX(100%)";
+});
+
+// Handle account creation
+signupButton.addEventListener("click", () => {
+    const firstName = signupForm.querySelector("input[placeholder='First Name']").value;
+    const lastName = signupForm.querySelector("input[placeholder='Last Name']").value;
+    const email = signupForm.querySelector("input[placeholder='Email Address']").value;
+    const password = signupForm.querySelector("input[placeholder='Password']").value;
+
+    if (firstName && lastName && email && password) {
+        account = { firstName, lastName, email, password };
+        localStorage.setItem("account", JSON.stringify(account)); // Save account to localStorage
+        showNotification(signupNotification, "Account created successfully! Please sign in.", "success");
+        setTimeout(() => signinTab.click(), 3000); // Switch to Sign In tab after notification
+    } else {
+        showNotification(signupNotification, "Please fill in all fields to create an account.", "error");
+    }
+});
+
+// Handle sign-in
+signinButton.addEventListener("click", () => {
+    const email = signinForm.querySelector("input[placeholder='Email Address']").value;
+    const password = signinForm.querySelector("input[placeholder='Password']").value;
+
+    if (account && email === account.email && password === account.password) {
+        showNotification(signinNotification, `Welcome, ${account.firstName} ${account.lastName}! You are now signed in.`, "success");
+        setTimeout(() => {
+            window.location.href = "mainPage.html"; // Redirect to the main page
+        }, 3000);
+    } else {
+        showNotification(signinNotification, "Invalid email or password. Please try again.", "error");
+    }
+});
+
+// Footer links
+
+document.getElementById("goSignup").addEventListener("click", () => {
+    signupTab.click();
+});
+
+document.getElementById("goSignin").addEventListener("click", () => {
+    signinTab.click();
+});
+
+</script>
+
+</body>
+</html>

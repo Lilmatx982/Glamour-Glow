@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile</title>
+<link rel="stylesheet" href="profile.css">
+<style>
+input:disabled {
+    background: #eee;
+    color: #333;
+}
+
+.container {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 20px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.title {
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.header h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.header .edit {
+    cursor: pointer;
+    color: #007bff;
+    text-decoration: underline;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+
+button {
+    padding: 10px 20px;
+    background-color: #7b5646; /* Main page background color */
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background-color: #6a4738;
+}
+
+/* Update background to match main page */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f5f1ed; /* Main page background color */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+
+.back-button {
+    position: absolute;
+    top: 5px;
+    right: 1750px;
+    padding: 10px 20px;
+    background-color: #7b5646; /* Main page button color */
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    text-decoration: none;
+    display: inline-block;
+    margin: 20px 0;
+}
+
+.back-button:hover {
+    background-color: #6a4738;
+}
+</style>
+</head>
+<body>
+
+<a href="mainPage.html" class="back-button">Back to Main</a>
+
+<h2 class="title">MY PROFILE</h2>
+
+<div class="container">
+
+    <div class="header">
+        <h3>MY INFO</h3>
+        <div class="edit" onclick="toggleEdit()">EDIT</div>
+    </div>
+
+    <div class="form-grid">
+
+        <div class="form-group">
+            <label>First Name</label>
+            <input type="text" value="Christina" disabled>
+        </div>
+
+        <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" value="Cabes" disabled>
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input type="text" value="christinacabes42@gmail.com" disabled>
+        </div>
+
+        <div class="form-group">
+            <label>Customer Number</label>
+            <input type="text" value="09231321431" disabled>
+        </div>
+
+        <div class="form-group">
+            <label>Contact Number</label>
+            <input type="text" value="09123456789" disabled>
+        </div>
+
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" value="password" disabled>
+        </div>
+
+        <div class="form-group">
+            <label>01/21/2000</label>
+            <input type="text" value="01/21/2000" disabled>
+        </div>
+
+        <div class="form-group">
+            <label>21</label>
+            <input type="text" value="21" disabled>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function toggleEdit() {
+    let inputs = document.querySelectorAll("input");
+    inputs.forEach(input => {
+        input.disabled = !input.disabled;
+    });
+}
+</script>
+
+</body>
+</html>

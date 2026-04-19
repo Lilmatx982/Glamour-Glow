@@ -1,0 +1,85 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f9f9f9;
+}
+
+/* Enhance the profile page design */
+
+/* Style for the profile header */
+header {
+    background-color: #4a90e2;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    position: relative;
+}
+
+/* Back button styling */
+header .back-to-main {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    transition: color 0.3s;
+}
+
+header .back-to-main:hover {
+    color: #ffcc00;
+}
+
+/* Profile container styling */
+.profile-container {
+    padding: 30px;
+    max-width: 900px;
+    margin: 20px auto;
+    background: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Account details and purchase history */
+.account-details, .purchase-history {
+    margin-bottom: 30px;
+}
+
+.account-details h2, .purchase-history h2 {
+    border-bottom: 3px solid #4a90e2;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+    font-size: 20px;
+    color: #333333;
+}
+
+/* Table styling */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+table th {
+    background-color: #4a90e2;
+    color: white;
+    padding: 12px;
+    text-align: left;
+}
+
+table td {
+    border: 1px solid #ddd;
+    padding: 12px;
+}
+
+table tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+/* Add hover effect for table rows */
+table tr:hover {
+    background-color: #e6f7ff;
+}
